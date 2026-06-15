@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "presente-bruna",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "-p", "5501", "C:\\Users\\Pichau\\presente-bruna"],
+      "port": 5501
+    }
+  ]
+}

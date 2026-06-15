@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0d16">
+<title>Willian & Bruna ♡</title>
+<style>
+:root{
+  --bg:#0a0d16; --bg2:#0f1525; --card:#111827;
+  --blue:#2563eb; --bl:#60a5fa; --bxl:#bfdbfe;
+  --gold:#f59e0b; --goldl:#fcd34d;
+  --text:#dde4f5; --muted:#6b7a9e; --w:#fff;
+  --r:16px; --sb:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Georgia',serif;overflow-x:hidden;padding-bottom:calc(76px + var(--sb));-webkit-font-smoothing:antialiased}
+
+/* ── HERO ─────────────────────────────────── */
+#hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.h-bg{position:absolute;inset:0;background:url('fotos/capa.jpg') center/cover no-repeat}
+.h-bg-fb{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,#1a3a6e 0%,#0a0d16 70%)}
+.h-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,13,22,.2) 0%,rgba(10,13,22,.05) 30%,rgba(10,13,22,.55) 60%,rgba(10,13,22,1) 100%)}
+.h-body{position:relative;z-index:2;margin-top:auto;padding:2rem 1.4rem 1.6rem}
+.h-since{font-size:.68rem;letter-spacing:5px;text-transform:uppercase;color:var(--bl);margin-bottom:.9rem}
+.h-names{font-size:clamp(2.6rem,12vw,5rem);font-weight:300;color:var(--w);letter-spacing:.03em;line-height:1.05;text-shadow:0 2px 24px rgba(0,0,0,.6);margin-bottom:1.6rem}
+.h-names .amp{color:var(--gold);font-style:italic}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-bottom:.55rem}
+.cc{background:rgba(15,21,37,.75);backdrop-filter:blur(12px);border:1px solid rgba(96,165,250,.14);border-radius:12px;padding:.7rem .4rem;text-align:center}
+.cn{font-size:1.55rem;font-family:Arial,sans-serif;font-weight:700;color:var(--bl);line-height:1}
+.cl{font-size:.56rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-top:.28rem}
+.cg2{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+.cc2{background:rgba(15,21,37,.55);backdrop-filter:blur(8px);border:1px solid rgba(96,165,250,.08);border-radius:10px;padding:.5rem .4rem;text-align:center}
+.cn2{font-size:1.1rem;font-family:Arial,sans-serif;font-weight:600;color:var(--bl);line-height:1;font-variant-numeric:tabular-nums}
+.cl2{font-size:.5rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+
+/* ── SECTIONS ──────────────────────────────── */
+.sec{padding:2rem 1.25rem}
+.sh{display:flex;align-items:center;gap:.7rem;margin-bottom:1.3rem}
+.st{font-size:1.2rem;font-weight:400;color:var(--w)}
+.sb2{font-size:.64rem;background:rgba(96,165,250,.12);color:var(--bl);border-radius:100px;padding:.18rem .55rem;letter-spacing:.5px}
+hr.dv{border:none;border-top:1px solid rgba(96,165,250,.07);margin:0}
+
+/* ── MENSAGEM ESPECIAL ──────────────────────── */
+.msg-wrap{background:linear-gradient(135deg,#1565c0,#1976d2,#1e88e5);border-radius:var(--r);padding:1.4rem;position:relative;overflow:hidden}
+.msg-wrap::before{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:rgba(255,255,255,.06);border-radius:50%}
+.msg-wrap::after{content:'';position:absolute;bottom:-30px;left:-30px;width:90px;height:90px;background:rgba(255,255,255,.04);border-radius:50%}
+.msg-text{font-size:.95rem;line-height:1.85;color:rgba(255,255,255,.95);position:relative;max-height:4.8em;overflow:hidden;transition:max-height .5s ease}
+.msg-text.open{max-height:60em}
+.msg-fade{position:absolute;bottom:0;left:0;right:0;height:2.5em;background:linear-gradient(to bottom,transparent,#1976d2);pointer-events:none;transition:opacity .4s}
+.msg-fade.gone{opacity:0;pointer-events:none}
+.msg-btn{margin-top:1rem;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:100px;color:#fff;font-size:.8rem;padding:.5rem 1.1rem;cursor:pointer;transition:background .2s;display:inline-flex;align-items:center;gap:.4rem}
+.msg-btn:active{background:rgba(255,255,255,.28)}
+.msg-sign{margin-top:1rem;text-align:right;color:var(--goldl);font-style:italic;font-size:.95rem;display:none}
+
+/* ── ÁLBUNS ─────────────────────────────────── */
+.albums{display:flex;gap:1rem;overflow-x:auto;padding-bottom:.5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.albums::-webkit-scrollbar{display:none}
+.album{flex:0 0 130px;height:195px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;border:2.5px solid rgba(96,165,250,.5);transition:transform .18s,border-color .2s}
+.album:active{transform:scale(.95)}
+.album.seen{border-color:rgba(96,165,250,.15)}
+.a-img{width:100%;height:100%;object-fit:cover;background:var(--card);display:block}
+.a-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%)}
+.a-lbl{position:absolute;bottom:.7rem;left:.7rem;right:.7rem;font-size:.72rem;font-weight:500;color:#fff;line-height:1.3}
+.a-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--card);flex-direction:column;gap:.5rem;color:var(--muted);font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase}
+.a-ph svg{opacity:.2}
+
+/* ── TIMELINE ────────────────────────────────── */
+.tl-wrap{position:relative;padding-left:1.4rem}
+.tl-wrap::before{content:'';position:absolute;left:0;top:.5rem;bottom:1rem;width:1px;background:linear-gradient(to bottom,var(--blue) 0%,var(--bl) 50%,var(--blue) 100%)}
+.tl-item{position:relative;padding:0 0 2.2rem 1.8rem;opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s}
+.tl-item.vis{opacity:1;transform:none}
+.tl-item::before{content:'';position:absolute;left:-4.5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--bl);box-shadow:0 0 10px rgba(96,165,250,.4)}
+.tl-date{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--bl);margin-bottom:.3rem}
+.tl-event{font-size:1.05rem;color:var(--w);margin-bottom:.25rem}
+.tl-desc{font-size:.85rem;color:var(--muted);line-height:1.75}
+
+/* ── CONQUISTAS ──────────────────────────────── */
+.bdg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem}
+.bdg{background:var(--card);border:1px solid rgba(96,165,250,.1);border-radius:13px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;padding:.45rem;position:relative;transition:transform .18s}
+.bdg:active{transform:scale(.92)}
+.bdg.on{border-color:rgba(245,158,11,.4);box-shadow:0 0 14px rgba(245,158,11,.12)}
+.bdg.off{opacity:.35;filter:grayscale(.7)}
+.bdg-ic{font-size:1.55rem;line-height:1}
+.bdg-nm{font-size:.5rem;letter-spacing:.3px;color:var(--muted);text-align:center;line-height:1.3}
+.bdg.on::after{content:'';position:absolute;top:-4px;right:-4px;width:12px;height:12px;background:var(--gold);border-radius:50%;border:2px solid var(--bg)}
+
+/* ── MAPA DE ESTRELAS ──────────────────────── */
+.smap{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1;background:#020408}
+#smc{width:100%;height:100%;display:block}
+.smap-ov{position:absolute;bottom:0;left:0;right:0;padding:1.2rem;background:linear-gradient(to top,rgba(2,4,8,.95) 0%,transparent 100%)}
+.smap-d{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--bl)}
+.smap-t{font-size:1rem;color:var(--w);margin-top:.2rem}
+
+/* ── RETROSPECTIVA CTA ──────────────────────── */
+.retro{margin:0 1.25rem 1.5rem;border-radius:20px;overflow:hidden;position:relative;min-height:210px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.retro-bg{position:absolute;inset:0;background:#080010}
+.blob1{position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(219,39,119,.6),transparent 70%);top:-40px;left:-20px;animation:blobMove 5s ease-in-out infinite alternate}
+.blob2{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.5),transparent 70%);bottom:-30px;right:-10px;animation:blobMove 6s ease-in-out infinite alternate-reverse}
+.blob3{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(239,68,68,.35),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:blobPulse 3s ease-in-out infinite}
+@keyframes blobMove{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,20px) scale(1.15)}}
+@keyframes blobPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.3)}}
+.retro-inner{position:relative;z-index:2;text-align:center;padding:2rem}
+.retro-lbl{font-size:.65rem;letter-spacing:5px;text-transform:uppercase;color:#c4b5fd;margin-bottom:.7rem}
+.retro-h{font-size:1.9rem;font-weight:300;color:#fff;margin-bottom:.4rem}
+.retro-s{font-size:.82rem;color:#a78bfa;margin-bottom:1.4rem}
+.retro-go{background:linear-gradient(135deg,#7c3aed,#db2777);border:none;border-radius:100px;color:#fff;font-size:.88rem;font-family:'Georgia',serif;padding:.7rem 1.8rem;cursor:pointer;box-shadow:0 0 28px rgba(219,39,119,.4);transition:transform .15s,box-shadow .2s}
+.retro-go:active{transform:scale(.95)}
+
+/* ── STORIES ─────────────────────────────────── */
+#stories{position:fixed;inset:0;z-index:900;background:#000;display:none;flex-direction:column;touch-action:none;user-select:none}
+#stories.open{display:flex}
+.s-pbars{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;gap:3px;padding:max(env(safe-area-inset-top,12px),12px) 10px 6px}
+.s-pb{flex:1;height:2.5px;background:rgba(255,255,255,.22);border-radius:2px;overflow:hidden}
+.s-pf{height:100%;background:#fff;width:0%;transition:width linear}
+.s-pf.done{width:100%;transition:none}
+.s-x{position:absolute;top:calc(max(env(safe-area-inset-top,12px),12px) + 16px);right:14px;z-index:6;background:rgba(0,0,0,.35);border:none;border-radius:50%;width:32px;height:32px;color:#fff;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.s-slides{position:absolute;inset:0}
+.s-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.s-slide.act{opacity:1;pointer-events:auto}
+.s-body{position:relative;z-index:2;text-align:center;padding:5rem 2rem 2rem;width:100%;max-width:420px}
+.s-prev{position:absolute;left:0;top:0;bottom:0;width:35%;z-index:10;cursor:pointer}
+.s-next{position:absolute;right:0;top:0;bottom:0;width:65%;z-index:10;cursor:pointer}
+
+/* ── MUSIC BAR ───────────────────────────────── */
+#mbar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(10,13,22,.93);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid rgba(96,165,250,.1);padding:.75rem 1.1rem calc(.75rem + var(--sb))}
+.mi{display:flex;align-items:center;gap:.9rem;max-width:520px;margin:0 auto}
+.mthumb{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--blue),#0d1830);flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mthumb img{width:100%;height:100%;object-fit:cover}
+.minfo{flex:1;min-width:0}
+.mtrack{font-size:.82rem;color:var(--w);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.martist{font-size:.67rem;color:var(--muted);margin-top:.1rem}
+.mprog{height:2px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:.45rem;cursor:pointer}
+.mpf{height:100%;background:linear-gradient(to right,var(--blue),var(--bl));border-radius:2px;width:0%;transition:width .4s linear}
+.mctrl{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.mb{background:none;border:none;color:var(--text);cursor:pointer;padding:.3rem;display:flex;align-items:center;transition:color .2s}
+.mb:hover{color:var(--bl)}
+.mplay{width:36px;height:36px;border-radius:50%;background:var(--blue);border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 14px rgba(96,165,250,.3)}
+audio{display:none}
+
+/* ── FOOTER ──────────────────────────────────── */
+footer{text-align:center;padding:2.5rem 1.5rem 1rem;border-top:1px solid rgba(96,165,250,.06)}
+.fh{font-size:1.6rem;display:block;margin-bottom:.6rem;animation:pulse 1.6s ease-in-out infinite}
+.ft{font-size:.65rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+
+/* ── ANIMATIONS ─────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* ── FULL MODAL ──────────────────────────────── */
+.full-modal{position:fixed;inset:0;z-index:800;background:var(--bg);display:none;flex-direction:column;overflow:hidden;animation:slideUp .3s ease}
+.full-modal.open{display:flex}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.fm-head{display:flex;align-items:center;gap:.8rem;padding:max(env(safe-area-inset-top,16px),16px) 1.25rem 1rem;border-bottom:1px solid rgba(96,165,250,.08);flex-shrink:0}
+.fm-back{background:none;border:none;color:var(--bl);font-size:1.4rem;cursor:pointer;padding:.2rem;line-height:1;width:32px;text-align:left}
+.fm-title{font-size:1.1rem;color:var(--w);font-weight:400;flex:1}
+.fm-count{font-size:.62rem;background:rgba(96,165,250,.12);color:var(--bl);border-radius:100px;padding:.18rem .55rem}
+.fm-body{flex:1;overflow-y:auto;padding:1.2rem 1.25rem;-webkit-overflow-scrolling:touch}
+.fm-footer{padding:.9rem 1.25rem calc(.9rem + var(--sb));border-top:1px solid rgba(96,165,250,.08);flex-shrink:0}
+
+/* ── MURAL ───────────────────────────────────── */
+.mural-preview{background:linear-gradient(135deg,#1565c0,#1976d2,#1e88e5);border-radius:var(--r);padding:1.3rem;position:relative;overflow:hidden;margin-bottom:.85rem}
+.mural-preview::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:rgba(255,255,255,.06);border-radius:50%}
+.mp-meta{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.5rem}
+.mp-text{font-size:.93rem;line-height:1.8;color:rgba(255,255,255,.95);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mp-sign{margin-top:.75rem;text-align:right;color:var(--goldl);font-style:italic;font-size:.88rem}
+.mural-more{display:flex;align-items:center;justify-content:center;gap:.5rem;background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.15);border-radius:12px;padding:.82rem;cursor:pointer;color:var(--bl);font-size:.85rem;width:100%;font-family:'Georgia',serif;transition:background .2s}
+.mural-more:active{background:rgba(96,165,250,.14)}
+
+/* ── MURAL CARD (modal) ──────────────────────── */
+.mcard{background:var(--card);border:1px solid rgba(96,165,250,.1);border-radius:var(--r);padding:1.2rem;margin-bottom:.8rem;position:relative;overflow:hidden}
+.mcard.first{background:linear-gradient(135deg,#1565c0,#1976d2);border-color:transparent}
+.mcard-meta{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
+.mcard.first .mcard-meta{color:rgba(255,255,255,.55)}
+.mcard-text{font-size:.93rem;line-height:1.8;color:var(--text)}
+.mcard.first .mcard-text{color:rgba(255,255,255,.95)}
+.mcard-sign{margin-top:.75rem;text-align:right;color:var(--gold);font-style:italic;font-size:.88rem}
+.mcard.first .mcard-sign{color:var(--goldl)}
+
+/* ── ADD BTN ─────────────────────────────────── */
+.add-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.35);border-radius:12px;padding:.85rem;cursor:pointer;color:var(--bl);font-size:.85rem;width:100%;font-family:'Georgia',serif;transition:background .2s}
+.add-btn:active{background:rgba(37,99,235,.22)}
+
+/* ── FORM ─────────────────────────────────────── */
+.form-group{margin-bottom:1rem}
+.form-label{font-size:.63rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;display:block}
+.form-input{width:100%;background:var(--card);border:1px solid rgba(96,165,250,.15);border-radius:10px;padding:.75rem;color:var(--w);font-size:.9rem;font-family:'Georgia',serif;outline:none;-webkit-appearance:none;transition:border .2s}
+.form-input:focus{border-color:rgba(96,165,250,.4)}
+textarea.form-input{min-height:130px;resize:vertical;line-height:1.75}
+.form-submit{width:100%;background:linear-gradient(135deg,#1565c0,#2563eb);border:none;border-radius:12px;padding:.9rem;color:#fff;font-size:.95rem;font-family:'Georgia',serif;cursor:pointer;margin-top:.4rem;transition:opacity .2s}
+.form-submit:active{opacity:.8}
+
+/* ── CONQUISTAS MODAL ────────────────────────── */
+.bdg-grid-all{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-bottom:1rem}
+
+/* ── VIAGENS ─────────────────────────────────── */
+.vdest-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.9rem}
+.vdest{border-radius:14px;overflow:hidden;aspect-ratio:.85;position:relative;cursor:pointer;transition:transform .18s;background:var(--card);border:1px solid rgba(96,165,250,.12)}
+.vdest:active{transform:scale(.95)}
+.vdest-cover{width:100%;height:100%;object-fit:cover;display:block}
+.vdest-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#0f1525,#0a1840)}
+.vdest-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:.8rem}
+.vd-place{font-size:.88rem;color:#fff;font-weight:500;line-height:1.2;margin-bottom:.15rem}
+.vd-sub{font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+
+/* ── GALERIA ─────────────────────────────────── */
+.galeria-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.9rem}
+.galb{border-radius:14px;overflow:hidden;aspect-ratio:.85;position:relative;cursor:pointer;transition:transform .18s;background:var(--card);border:1px solid rgba(96,165,250,.12)}
+.galb:active{transform:scale(.95)}
+.galb-cover{width:100%;height:100%;object-fit:cover;display:block}
+.galb-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.8rem;background:linear-gradient(135deg,#0f1525,#1a1535)}
+.galb-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:.8rem}
+.galb-name{font-size:.88rem;color:#fff;font-weight:500;line-height:1.2;margin-bottom:.15rem}
+.galb-sub{font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+
+/* ── ALBUM VIEWER ────────────────────────────── */
+.av-add{background:rgba(96,165,250,.15);border:1px solid rgba(96,165,250,.3);border-radius:100px;color:var(--bl);font-size:.75rem;padding:.3rem .8rem;cursor:pointer;font-family:'Georgia',serif}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.photo-thumb{aspect-ratio:1;overflow:hidden;cursor:pointer;background:var(--card);position:relative}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-thumb:active{opacity:.7}
+.av-empty{text-align:center;padding:3rem 1rem;color:var(--muted)}
+.av-empty-ic{font-size:2.5rem;margin-bottom:.7rem}
+.av-empty-t{font-size:.85rem}
+
+/* ── PHOTO VIEWER ────────────────────────────── */
+#photo-viewer{position:fixed;inset:0;z-index:1100;background:#000;display:none;flex-direction:column;touch-action:none}
+#photo-viewer.open{display:flex}
+.pv-bar{position:absolute;top:0;left:0;right:0;z-index:2;padding:max(env(safe-area-inset-top,12px),12px) 1rem .5rem;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent)}
+.pv-close{background:rgba(0,0,0,.4);border:none;color:#fff;font-size:1.1rem;cursor:pointer;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.pv-cnt{font-size:.72rem;color:rgba(255,255,255,.65);letter-spacing:1px}
+.pv-wrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#pv-img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none}
+.pv-bot{position:absolute;bottom:0;left:0;right:0;padding:.8rem 1rem calc(.8rem + var(--sb));background:linear-gradient(to top,rgba(0,0,0,.6),transparent);text-align:center}
+.pv-name{font-size:.7rem;color:rgba(255,255,255,.45);letter-spacing:1px}
+
+/* ── DESKTOP ─────────────────────────────────── */
+@media(min-width:680px){
+  .sec{max-width:600px;margin:0 auto}
+  .retro{max-width:600px;margin:0 auto 1.5rem}
+  .bdg-grid{grid-template-columns:repeat(5,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ████ HERO ████ -->
+<section id="hero">
+  <div class="h-bg" id="hbg"></div>
+  <div class="h-bg-fb" id="hfb" style="display:none"></div>
+  <div class="h-grad"></div>
+  <div class="h-body">
+    <div class="h-since">Desde 24 de Novembro de 2022</div>
+    <h1 class="h-names">Willian <span class="amp">&amp;</span> Bruna</h1>
+    <div class="cg">
+      <div class="cc"><div class="cn" id="cA">0</div><div class="cl">Anos</div></div>
+      <div class="cc"><div class="cn" id="cM">0</div><div class="cl">Meses</div></div>
+      <div class="cc"><div class="cn" id="cD">0</div><div class="cl">Dias</div></div>
+    </div>
+    <div class="cg2">
+      <div class="cc2"><div class="cn2" id="cH">00</div><div class="cl2">Horas</div></div>
+      <div class="cc2"><div class="cn2" id="cMi">00</div><div class="cl2">Minutos</div></div>
+      <div class="cc2"><div class="cn2" id="cS">00</div><div class="cl2">Segundos</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="dv">
+
+<!-- ████ MURAL DE MENSAGENS ████ -->
+<div class="sec">
+  <div class="sh">
+    <h2 class="st">Mural de mensagens</h2>
+    <span class="sb2" id="mural-count-badge">1 mensagem</span>
+  </div>
+  <div id="mural-preview-area"></div>
+  <button class="mural-more" onclick="openMural()">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Ver todas as mensagens
+  </button>
+</div>
+
+<hr class="dv">
+
+<!-- ████ ÁLBUNS ████ -->
+<div class="sec">
+  <div class="sh">
+    <h2 class="st">Momentos</h2>
+    <span class="sb2">11 momentos</span>
+  </div>
+  <div class="albums" id="albums">
+
+    <div class="album" id="alb0" onclick="openAlbum(0)">
+      <img class="a-img" src="fotos/foto1.jpg" alt="Nosso começo"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="a-ph" style="display:none"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>foto1.jpg</div>
+      <div class="a-grad"></div>
+      <div class="a-lbl">Nosso começo 🇧🇷</div>
+    </div>
+
+    <div class="album" id="alb1" onclick="openAlbum(1)">
+      <img class="a-img" src="fotos/foto2.jpg" alt="Primeiro post"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="a-ph" style="display:none"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>foto2.jpg</div>
+      <div class="a-grad"></div>
+      <div class="a-lbl">Primeiro post 📸</div>
+    </div>
+
+    <div class="album" id="alb2" onclick="openAlbum(2)">
+      <img class="a-img" src="fotos/foto3.jpg" alt="Primeira balada"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="a-ph" style="display:none"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>foto3.jpg</div>
+      <div class="a-grad"></div>
+      <div class="a-lbl">Primeira balada 🎶</div>
+    </div>
+
+    <div class="album" id="alb3" onclick="openAlbum(3)">
+      <img class="a-img" src="fotos/foto4.jpg" alt="Oficialização"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="a-ph" style="display:none"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>foto4.jpg</div>
+      <div class="a-grad"></div>
+      <div class="a-lbl">Ficamos juntos 💍</div>
+    </div>
+
+    <div class="album" id="alb4" onclick="openAlbum(4)">
+      <img class="a-img" src="fotos/foto5.jpg" alt="Helena"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="a-ph" style="display:none"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>foto5.jpg</div>
+      <div class="a-grad"></div>
+      <div class="a-lbl">Helena me conhecendo 👧</div>
+    </div>
+
+    <div class="album" id="alb5" onclick="openAlbum(5)">
+      <img class="a-img" src="fotos/foto6.jpg" alt="Primeiro Ano Novo"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="a-ph" style="display:none"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>foto6.jpg</div>
+      <div class="a-grad"></div>
+      <div class="a-lbl">Primeiro Ano Novo 🥂</div>
+    </div>
+
+    <div class="album" id="alb6" onclick="openAlbum(6)">
+      <img class="a-img" src="fotos/foto7.jpg" alt="Primeira viagem"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="a-ph" style="display:none"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>foto7.jpg</div>
+      <div class="a-grad"></div>
+      <div class="a-lbl">1ª viagem de casal ✈️</div>
+    </div>
+
+    <div class="album" id="alb7" onclick="openAlbum(7)">
+      <img class="a-img" src="fotos/foto8.jpg" alt="Aniversário Helena"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="a-ph" style="display:none"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>foto8.jpg</div>
+      <div class="a-grad"></div>
+      <div class="a-lbl">Aniversário Helena 🎂</div>
+    </div>
+
+    <div class="album" id="alb8" onclick="openAlbum(8)">
+      <img class="a-img" src="fotos/foto9.jpg" alt="Primeiras alianças"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="a-ph" style="display:none"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>foto9.jpg</div>
+      <div class="a-grad"></div>
+      <div class="a-lbl">Primeiras alianças 💍</div>
+    </div>
+
+    <div class="album" id="alb9" onclick="openAlbum(9)">
+      <img class="a-img" src="fotos/foto10.jpg" alt="Primeiro natal"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="a-ph" style="display:none"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>foto10.jpg</div>
+      <div class="a-grad"></div>
+      <div class="a-lbl">Primeiro natal 🎄</div>
+    </div>
+
+    <div class="album" id="alb10" onclick="openAlbum(10)">
+      <img class="a-img" src="fotos/foto11.jpg" alt="Viagem internacional"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="a-ph" style="display:none"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>foto11.jpg</div>
+      <div class="a-grad"></div>
+      <div class="a-lbl">1ª viagem internacional 🌍</div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ████ LINHA DO TEMPO ████ -->
+<div class="sec">
+  <div class="sh"><h2 class="st">Nossa linha do tempo</h2></div>
+  <div class="tl-wrap">
+    <div class="tl-item">
+      <div class="tl-date">Nov 2022 · 🇧🇷</div>
+      <div class="tl-event">Nossa primeira foto juntos</div>
+      <div class="tl-desc">Na torcida pelo Brasil — foi aqui que eu soube que você era especial.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">06 Dez 2022 · 🎶</div>
+      <div class="tl-event">Nossa primeira balada</div>
+      <div class="tl-desc">Luzes, música e você do meu lado. Esse sorriso não saiu do meu rosto a noite toda.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">18 Dez 2022 · 📸</div>
+      <div class="tl-event">Primeiro post com você</div>
+      <div class="tl-desc">Quando o mundo inteiro ficou sabendo o que eu já sabia.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">01 Jan 2023 · 🥂</div>
+      <div class="tl-event">Primeiro Ano Novo juntos</div>
+      <div class="tl-desc">Recebemos 2023 juntos sabendo que seria o começo de algo muito maior.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">25 Jan 2023 · 💍</div>
+      <div class="tl-event">Ficamos juntos</div>
+      <div class="tl-desc">Pétalas de rosa, uma placa e o coração acelerado. Do jeito certo.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">10 Fev 2023 · 👧</div>
+      <div class="tl-event">Helena me conheceu</div>
+      <div class="tl-desc">Quando ela me aceitou, eu soube que estava no lugar certo. As duas são minha família.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">01 Out 2023 · ✈️</div>
+      <div class="tl-event">Primeira viagem de casal</div>
+      <div class="tl-desc">Só nós dois, descobrindo novos lugares e criando memórias que vão durar a vida toda.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Nov 2023 · 🎉</div>
+      <div class="tl-event">1 ano juntos</div>
+      <div class="tl-desc">Um ano inteiro de histórias, risadas e descobertas. Só o começo de tudo.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">23 Mar 2024 · 🎂</div>
+      <div class="tl-event">Primeiro aniversário da Helena</div>
+      <div class="tl-desc">Comemoramos juntos. Naquele dia me senti família de verdade.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Nov 2024 · 💙</div>
+      <div class="tl-event">2 anos juntos</div>
+      <div class="tl-desc">Dois anos que sentiram como uma vida inteira — do jeito bom.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">20 Set 2025 · 💍</div>
+      <div class="tl-event">Primeiras alianças</div>
+      <div class="tl-desc">TRUE & LOVE. Dois anéis, uma promessa. O nosso jeito de dizer "é você".</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">24 Dez 2025 · 🎄</div>
+      <div class="tl-event">Primeiro natal juntos</div>
+      <div class="tl-desc">Combinados de laranja, a família reunida. O natal mais especial que já tive.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">03 Jan 2026 · 🌍</div>
+      <div class="tl-event">Primeira viagem internacional</div>
+      <div class="tl-desc">O mundo ficou pequeno perto do que sinto por você. Mal posso esperar pelos próximos.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Hoje · Jun 2026 · 🌟</div>
+      <div class="tl-event">A história continua</div>
+      <div class="tl-desc">Escrita a cada dia, com você, para sempre.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ████ CONQUISTAS ████ -->
+<div class="sec">
+  <div class="sh">
+    <h2 class="st">Conquistas</h2>
+    <span class="sb2" id="bdg-ct">15/22</span>
+  </div>
+  <div class="bdg-grid" id="bdg-home"></div>
+  <button class="mural-more" style="margin-top:.5rem" onclick="openBadges()">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+    Ver todas as conquistas
+  </button>
+</div>
+
+<hr class="dv">
+
+<!-- ████ VIAGENS ████ -->
+<div class="sec">
+  <div class="sh">
+    <h2 class="st">Nossas viagens</h2>
+    <span class="sb2" id="viag-count">3 destinos</span>
+  </div>
+  <div class="vdest-grid" id="vdest-grid"></div>
+  <button class="add-btn" onclick="openAddViagem()">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    Adicionar destino
+  </button>
+</div>
+
+<hr class="dv">
+
+<!-- ████ NOSSA GALERIA ████ -->
+<div class="sec">
+  <div class="sh">
+    <h2 class="st">Nossa galeria</h2>
+    <span class="sb2" id="galeria-count">0 álbuns</span>
+  </div>
+  <div class="galeria-grid" id="galeria-grid"></div>
+  <button class="add-btn" onclick="openCreateAlbum()">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    Criar álbum
+  </button>
+</div>
+
+<hr class="dv">
+
+<!-- ████ MAPA DE ESTRELAS ████ -->
+<div class="sec">
+  <div class="sh"><h2 class="st">Mapa das estrelas</h2></div>
+  <div class="smap">
+    <canvas id="smc"></canvas>
+    <div class="smap-ov">
+      <div class="smap-d">24 de Novembro de 2022</div>
+      <div class="smap-t">O céu no dia em que nos encontramos ✨</div>
+    </div>
+  </div>
+</div>
+
+<hr class="dv">
+
+<!-- ████ RETROSPECTIVA CTA ████ -->
+<div class="retro" onclick="openStories()">
+  <div class="retro-bg">
+    <div class="blob1"></div>
+    <div class="blob2"></div>
+    <div class="blob3"></div>
+  </div>
+  <div class="retro-inner">
+    <div class="retro-lbl">✦ nossa história ✦</div>
+    <div class="retro-h">Sua Retrospectiva</div>
+    <div class="retro-s">Explore o seu tempo de casal</div>
+    <button class="retro-go">Vamos lá →</button>
+  </div>
+</div>
+
+<!-- ████ FOOTER ████ -->
+<footer>
+  <span class="fh">💙</span>
+  <div class="ft">Willian &amp; Bruna · 24.11.2022 · Para sempre</div>
+</footer>
+
+<!-- ████ MODAL: MURAL ████ -->
+<div class="full-modal" id="mural-modal">
+  <div class="fm-head">
+    <button class="fm-back" onclick="closeMural()">←</button>
+    <h2 class="fm-title">Mural de mensagens</h2>
+    <span class="fm-count" id="mural-modal-count"></span>
+  </div>
+  <div class="fm-body" id="mural-modal-body"></div>
+  <div class="fm-footer">
+    <button class="add-btn" onclick="openAddMsg()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Adicionar mensagem
+    </button>
+  </div>
+</div>
+
+<!-- ████ MODAL: ADD MENSAGEM ████ -->
+<div class="full-modal" id="addmsg-modal">
+  <div class="fm-head">
+    <button class="fm-back" onclick="closeAddMsg()">←</button>
+    <h2 class="fm-title">Nova mensagem</h2>
+  </div>
+  <div class="fm-body">
+    <div class="form-group">
+      <label class="form-label">De quem</label>
+      <input class="form-input" id="msg-from" placeholder="Ex: Willian" type="text">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Data</label>
+      <input class="form-input" id="msg-date" type="date">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Mensagem</label>
+      <textarea class="form-input" id="msg-body" placeholder="Escreva aqui..."></textarea>
+    </div>
+    <button class="form-submit" onclick="saveMsg()">Salvar mensagem 💙</button>
+  </div>
+</div>
+
+<!-- ████ MODAL: CONQUISTAS ████ -->
+<div class="full-modal" id="bdg-modal">
+  <div class="fm-head">
+    <button class="fm-back" onclick="closeBadges()">←</button>
+    <h2 class="fm-title">Conquistas</h2>
+    <span class="fm-count" id="bdg-modal-count"></span>
+  </div>
+  <div class="fm-body">
+    <div class="bdg-grid-all" id="bdg-grid-all"></div>
+  </div>
+  <div class="fm-footer">
+    <button class="add-btn" onclick="openAddBadge()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Adicionar conquista
+    </button>
+  </div>
+</div>
+
+<!-- ████ MODAL: ADD CONQUISTA ████ -->
+<div class="full-modal" id="addbdg-modal">
+  <div class="fm-head">
+    <button class="fm-back" onclick="closeAddBadge()">←</button>
+    <h2 class="fm-title">Nova conquista</h2>
+  </div>
+  <div class="fm-body">
+    <div class="form-group">
+      <label class="form-label">Emoji</label>
+      <input class="form-input" id="bdg-ic-in" placeholder="Ex: 🌙" type="text" maxlength="4">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nome</label>
+      <input class="form-input" id="bdg-nm-in" placeholder="Ex: 1ª viagem de avião" type="text">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Status</label>
+      <select class="form-input" id="bdg-status-in">
+        <option value="on">Desbloqueada ✓</option>
+        <option value="off">Bloqueada (em breve)</option>
+      </select>
+    </div>
+    <button class="form-submit" onclick="saveBadge()">Salvar conquista ⭐</button>
+  </div>
+</div>
+
+<!-- ████ MODAL: ADD VIAGEM ████ -->
+<div class="full-modal" id="addviag-modal">
+  <div class="fm-head">
+    <button class="fm-back" onclick="closeAddViagem()">←</button>
+    <h2 class="fm-title">Novo destino</h2>
+  </div>
+  <div class="fm-body">
+    <div class="form-group">
+      <label class="form-label">Bandeira / Emoji</label>
+      <input class="form-input" id="viag-flag" placeholder="Ex: 🇧🇷" type="text" maxlength="4">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Lugar</label>
+      <input class="form-input" id="viag-place" placeholder="Ex: Rio de Janeiro" type="text">
+    </div>
+    <div class="form-group">
+      <label class="form-label">País / Região</label>
+      <input class="form-input" id="viag-sub" placeholder="Ex: Brasil" type="text">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Data</label>
+      <input class="form-input" id="viag-date" type="month">
+    </div>
+    <button class="form-submit" onclick="saveViagem()">Salvar destino ✈️</button>
+  </div>
+</div>
+
+<!-- ████ MODAL: CRIAR ÁLBUM ████ -->
+<div class="full-modal" id="createalb-modal">
+  <div class="fm-head">
+    <button class="fm-back" onclick="closeCreateAlbum()">←</button>
+    <h2 class="fm-title">Novo álbum</h2>
+  </div>
+  <div class="fm-body">
+    <div class="form-group">
+      <label class="form-label">Emoji / Ícone</label>
+      <input class="form-input" id="alb-icon" placeholder="Ex: 🌊" type="text" maxlength="4">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nome do álbum</label>
+      <input class="form-input" id="alb-name-in" placeholder="Ex: Verão 2025" type="text">
+    </div>
+    <button class="form-submit" onclick="saveNewAlbum()">Criar álbum 📁</button>
+  </div>
+</div>
+
+<!-- ████ MODAL: ALBUM VIEWER ████ -->
+<div class="full-modal" id="album-viewer">
+  <div class="fm-head">
+    <button class="fm-back" onclick="closeAlbumViewer()">←</button>
+    <h2 class="fm-title" id="av-title">Álbum</h2>
+    <label class="av-add" for="av-file-in">+ Foto</label>
+    <input type="file" id="av-file-in" multiple accept="image/*" style="display:none" onchange="addPhotosFromInput(this)">
+  </div>
+  <div class="fm-body" style="padding:0">
+    <div class="photo-grid" id="av-grid"></div>
+    <div class="av-empty" id="av-empty" style="display:none">
+      <div class="av-empty-ic">📷</div>
+      <div class="av-empty-t">Nenhuma foto ainda.<br>Toque em <strong>+ Foto</strong> para adicionar.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ████ PHOTO VIEWER ████ -->
+<div id="photo-viewer">
+  <div class="pv-bar">
+    <button class="pv-close" onclick="closePhotoViewer()">✕</button>
+    <span class="pv-cnt" id="pv-cnt"></span>
+  </div>
+  <div class="pv-wrap"><img id="pv-img" src="" alt=""></div>
+  <div class="pv-bot"><div class="pv-name" id="pv-name"></div></div>
+  <div class="s-prev" onclick="pvPrev()"></div>
+  <div class="s-next" onclick="pvNext()"></div>
+</div>
+
+<!-- ████ STORIES OVERLAY ████ -->
+<div id="stories">
+  <div class="s-pbars" id="s-pbars"></div>
+  <button class="s-x" onclick="closeStories()">✕</button>
+  <div class="s-slides" id="s-slides"></div>
+  <div class="s-prev" id="s-prev" onclick="prevSlide()"></div>
+  <div class="s-next" id="s-next" onclick="nextSlide()"></div>
+</div>
+
+<!-- ████ MUSIC BAR (fixed) ████ -->
+<div id="mbar">
+  <div class="mi">
+    <div class="mthumb" id="mthumb">
+      <svg width="18" height="18" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5" viewBox="0 0 24 24">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+    </div>
+    <div class="minfo">
+      <!-- EDITAR: nome da música e artista -->
+      <div class="mtrack" id="mtrack">Tennessee Whiskey</div>
+      <div class="martist" id="martist">Chris Stapleton</div>
+      <div class="mprog" id="mprog"><div class="mpf" id="mpf"></div></div>
+    </div>
+    <div class="mctrl">
+      <button class="mb" onclick="restartAudio()">
+        <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      </button>
+      <button class="mplay" id="mplay" onclick="togglePlay()">
+        <svg id="micon" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="mb" id="mloop" onclick="toggleLoop()">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+          <path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- EDITAR: arquivo de música em musica/musica.mp3 -->
+<audio id="aud" src="musica/musica.mp3" loop></audio>
+
+<script>
+// ═══════════════════════════════════════════
+// LIVE COUNTER
+// ═══════════════════════════════════════════
+const START = new Date('2022-11-24T00:00:00');
+
+function dimMonth(m, y) { return new Date(y, m + 1, 0).getDate(); }
+
+function calcDiff() {
+  const n = new Date();
+  let y = n.getFullYear() - START.getFullYear();
+  let mo = n.getMonth() - START.getMonth();
+  let d = n.getDate() - START.getDate();
+  if (d < 0) { mo--; d += dimMonth((n.getMonth() - 1 + 12) % 12, n.getFullYear()); }
+  if (mo < 0) { y--; mo += 12; }
+  const ms = n - START;
+  const h = Math.floor(ms / 3600000) % 24;
+  const mi = Math.floor(ms / 60000) % 60;
+  const s = Math.floor(ms / 1000) % 60;
+  const totalDays = Math.floor(ms / 86400000);
+  return { y, mo, d, h, mi, s, totalDays };
+}
+
+function pad(n) { return String(n).padStart(2, '0'); }
+
+function tick() {
+  const c = calcDiff();
+  document.getElementById('cA').textContent = c.y;
+  document.getElementById('cM').textContent = c.mo;
+  document.getElementById('cD').textContent = c.d;
+  document.getElementById('cH').textContent = pad(c.h);
+  document.getElementById('cMi').textContent = pad(c.mi);
+  document.getElementById('cS').textContent = pad(c.s);
+}
+tick();
+setInterval(tick, 1000);
+
+// ═══════════════════════════════════════════
+// TIMELINE REVEAL
+// ═══════════════════════════════════════════
+(function () {
+  const obs = new IntersectionObserver(
+    es => es.forEach(e => e.isIntersecting && e.target.classList.add('vis')),
+    { threshold: .15 }
+  );
+  document.querySelectorAll('.tl-item').forEach(el => obs.observe(el));
+})();
+
+// ═══════════════════════════════════════════
+// HERO PHOTO
+// ═══════════════════════════════════════════
+(function () {
+  const img = new Image();
+  img.src = 'fotos/capa.jpg';
+  img.onerror = () => {
+    document.getElementById('hbg').style.display = 'none';
+    document.getElementById('hfb').style.display = 'block';
+  };
+})();
+
+// ═══════════════════════════════════════════
+// MURAL DE MENSAGENS
+// ═══════════════════════════════════════════
+const DEFAULT_MSGS = [
+  {
+    from: 'Willian',
+    date: '24/11/2022',
+    text: 'Aqui é nosso cantinho pra escrever tudo o que der vontade 💙'
+  }
+];
+
+function getMsgs() {
+  try { return JSON.parse(localStorage.getItem('mural_msgs')) || DEFAULT_MSGS; }
+  catch { return DEFAULT_MSGS; }
+}
+function saveMsgs(msgs) { localStorage.setItem('mural_msgs', JSON.stringify(msgs)); }
+
+function renderMuralPreview() {
+  const msgs = getMsgs();
+  const area = document.getElementById('mural-preview-area');
+  const badge = document.getElementById('mural-count-badge');
+  if (badge) badge.textContent = msgs.length + (msgs.length === 1 ? ' mensagem' : ' mensagens');
+  if (!area) return;
+  const m = msgs[msgs.length - 1];
+  area.innerHTML = `
+    <div class="mural-preview">
+      <div class="mp-meta">${m.date} · ${m.from}</div>
+      <div class="mp-text">${m.text.replace(/\n/g,'<br>')}</div>
+      <div class="mp-sign">${m.from} 💙</div>
+    </div>`;
+}
+
+function openMural() {
+  const msgs = getMsgs();
+  const modal = document.getElementById('mural-modal');
+  const body = document.getElementById('mural-modal-body');
+  const cnt = document.getElementById('mural-modal-count');
+  if (cnt) cnt.textContent = msgs.length + (msgs.length === 1 ? ' mensagem' : ' mensagens');
+  body.innerHTML = msgs.slice().reverse().map((m, i) => `
+    <div class="mcard${i === msgs.length-1 ? ' first' : ''}">
+      <div class="mcard-meta">${m.date} · ${m.from}</div>
+      <div class="mcard-text">${m.text.replace(/\n/g,'<br>')}</div>
+      <div class="mcard-sign">${m.from} 💙</div>
+    </div>`).join('');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMural() {
+  document.getElementById('mural-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function openAddMsg() {
+  document.getElementById('addmsg-modal').classList.add('open');
+  const d = new Date();
+  document.getElementById('msg-date').value = d.toISOString().split('T')[0];
+}
+function closeAddMsg() { document.getElementById('addmsg-modal').classList.remove('open'); }
+function saveMsg() {
+  const from = document.getElementById('msg-from').value.trim() || 'Willian';
+  const dateRaw = document.getElementById('msg-date').value;
+  const text = document.getElementById('msg-body').value.trim();
+  if (!text) return;
+  const [y,mo,d] = dateRaw.split('-');
+  const date = `${d}/${mo}/${y}`;
+  const msgs = getMsgs();
+  msgs.push({ from, date, text });
+  saveMsgs(msgs);
+  document.getElementById('msg-from').value = '';
+  document.getElementById('msg-body').value = '';
+  closeAddMsg();
+  renderMuralPreview();
+  openMural();
+}
+
+// ═══════════════════════════════════════════
+// CONQUISTAS
+// ═══════════════════════════════════════════
+const DEFAULT_BADGES = [
+  { ic:'💘', nm:'1ª foto juntos',        on:true  },
+  { ic:'🎶', nm:'1ª balada',             on:true  },
+  { ic:'📸', nm:'1º post',               on:true  },
+  { ic:'🥂', nm:'1º Ano Novo',           on:true  },
+  { ic:'💍', nm:'Ficamos juntos',        on:true  },
+  { ic:'👧', nm:'Helena nos conheceu',   on:true  },
+  { ic:'✈️', nm:'1ª viagem de casal',    on:true  },
+  { ic:'🎉', nm:'1 ano juntos',          on:true  },
+  { ic:'🎂', nm:'Aniv. da Helena',       on:true  },
+  { ic:'💙', nm:'2 anos juntos',         on:true  },
+  { ic:'💍', nm:'Primeiras alianças',    on:true  },
+  { ic:'🎄', nm:'1º natal juntos',       on:true  },
+  { ic:'🌍', nm:'Viagem internacional',  on:true  },
+  { ic:'🏆', nm:'3 anos juntos',         on:true  },
+  { ic:'🌙', nm:'1ª viagem de avião',    on:true  },
+  { ic:'🔑', nm:'5 anos juntos',         on:false },
+  { ic:'💒', nm:'Casamento',             on:false },
+  { ic:'👶', nm:'Família crescendo',     on:false },
+  { ic:'🏠', nm:'1ª casa juntos',        on:false },
+  { ic:'💎', nm:'10 anos juntos',        on:false },
+  { ic:'👑', nm:'15 anos juntos',        on:false },
+  { ic:'🏅', nm:'20 anos juntos',        on:false },
+];
+
+function getBadges() {
+  try { return JSON.parse(localStorage.getItem('badges')) || DEFAULT_BADGES; }
+  catch { return DEFAULT_BADGES; }
+}
+function saveBadgesData(b) { localStorage.setItem('badges', JSON.stringify(b)); }
+
+function badgeHTML(b) {
+  return `<div class="bdg ${b.on?'on':'off'}"><div class="bdg-ic">${b.ic}</div><div class="bdg-nm">${b.nm}</div></div>`;
+}
+
+function renderBadgesHome() {
+  const badges = getBadges();
+  const unlocked = badges.filter(b => b.on);
+  const home = document.getElementById('bdg-home');
+  if (!home) return;
+  home.innerHTML = unlocked.slice(0, 8).map(badgeHTML).join('');
+  const ct = document.getElementById('bdg-ct');
+  if (ct) ct.textContent = unlocked.length + '/' + badges.length;
+}
+
+function openBadges() {
+  const badges = getBadges();
+  const unlocked = badges.filter(b => b.on).length;
+  document.getElementById('bdg-modal-count').textContent = unlocked + '/' + badges.length;
+  document.getElementById('bdg-grid-all').innerHTML = badges.map(badgeHTML).join('');
+  document.getElementById('bdg-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeBadges() {
+  document.getElementById('bdg-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function openAddBadge() { document.getElementById('addbdg-modal').classList.add('open'); }
+function closeAddBadge() { document.getElementById('addbdg-modal').classList.remove('open'); }
+function saveBadge() {
+  const ic = document.getElementById('bdg-ic-in').value.trim() || '⭐';
+  const nm = document.getElementById('bdg-nm-in').value.trim();
+  const on = document.getElementById('bdg-status-in').value === 'on';
+  if (!nm) return;
+  const badges = getBadges();
+  badges.push({ ic, nm, on });
+  saveBadgesData(badges);
+  document.getElementById('bdg-ic-in').value = '';
+  document.getElementById('bdg-nm-in').value = '';
+  closeAddBadge();
+  renderBadgesHome();
+  openBadges();
+}
+
+// ═══════════════════════════════════════════
+// INDEXED DB — FOTOS
+// ═══════════════════════════════════════════
+let photoDB = null;
+
+function initPhotoDB() {
+  return new Promise((res, rej) => {
+    const req = indexedDB.open('presente_photos', 1);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('photos')) {
+        const s = d.createObjectStore('photos', { keyPath: 'id', autoIncrement: true });
+        s.createIndex('album', 'album', { unique: false });
+      }
+    };
+    req.onsuccess = e => { photoDB = e.target.result; res(); };
+    req.onerror = rej;
+  });
+}
+
+function dbAddPhoto(album, dataUrl, name) {
+  return new Promise(res => {
+    const tx = photoDB.transaction('photos', 'readwrite');
+    tx.objectStore('photos').add({ album, dataUrl, name, ts: Date.now() }).onsuccess = e => res(e.target.result);
+  });
+}
+
+function dbGetPhotos(album) {
+  return new Promise(res => {
+    const tx = photoDB.transaction('photos', 'readonly');
+    tx.objectStore('photos').index('album').getAll(album).onsuccess = e => res(e.target.result);
+  });
+}
+
+// ═══════════════════════════════════════════
+// VIAGENS
+// ═══════════════════════════════════════════
+const DEFAULT_VIAGENS = [
+  { id:'viag_brasil_2022', flag:'🇧🇷', place:'Brasil',  sub:'Nosso lar',    date:'Nov 2022' },
+  { id:'viag_br_2023',    flag:'🇧🇷', place:'1ª viagem', sub:'Out 2023',   date:'Out 2023' },
+  { id:'viag_atacama',    flag:'🇨🇱', place:'Atacama',  sub:'Chile · Jan 2026', date:'Jan 2026' },
+];
+
+function getViagens() {
+  try { return JSON.parse(localStorage.getItem('viagens2')) || DEFAULT_VIAGENS; }
+  catch { return DEFAULT_VIAGENS; }
+}
+function saveViagens(v) { localStorage.setItem('viagens2', JSON.stringify(v)); }
+
+async function renderViagens() {
+  const viagens = getViagens();
+  const grid = document.getElementById('vdest-grid');
+  const cnt = document.getElementById('viag-count');
+  if (cnt) cnt.textContent = viagens.length + (viagens.length === 1 ? ' destino' : ' destinos');
+  if (!grid) return;
+  const cards = await Promise.all(viagens.map(async v => {
+    let coverHtml = `<div class="vdest-ph">${v.flag}</div>`;
+    if (photoDB) {
+      const photos = await dbGetPhotos(v.id);
+      if (photos.length) coverHtml = `<img class="vdest-cover" src="${photos[0].dataUrl}" loading="lazy">`;
+    }
+    return `<div class="vdest" onclick="openAlbumViewer('${v.id}','${v.place.replace(/'/g,"\\'")}','viag')">
+      ${coverHtml}
+      <div class="vdest-ov">
+        <div class="vd-place">${v.flag} ${v.place}</div>
+        <div class="vd-sub">${v.sub}</div>
+      </div>
+    </div>`;
+  }));
+  grid.innerHTML = cards.join('');
+}
+
+function openAddViagem() { document.getElementById('addviag-modal').classList.add('open'); }
+function closeAddViagem() { document.getElementById('addviag-modal').classList.remove('open'); }
+function saveViagem() {
+  const flag  = document.getElementById('viag-flag').value.trim() || '📍';
+  const place = document.getElementById('viag-place').value.trim();
+  const sub   = document.getElementById('viag-sub').value.trim();
+  const dateRaw = document.getElementById('viag-date').value;
+  if (!place) return;
+  let date = dateRaw;
+  if (dateRaw) {
+    const [y,m] = dateRaw.split('-');
+    const months = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    date = months[+m-1] + ' ' + y;
+  }
+  const viagens = getViagens();
+  const id = 'viag_' + Date.now();
+  viagens.push({ id, flag, place, sub: sub || date, date });
+  saveViagens(viagens);
+  ['viag-flag','viag-place','viag-sub'].forEach(i => document.getElementById(i).value = '');
+  closeAddViagem();
+  renderViagens();
+}
+
+// ═══════════════════════════════════════════
+// GALERIA
+// ═══════════════════════════════════════════
+function getGaleria() {
+  try { return JSON.parse(localStorage.getItem('galeria_albums')) || []; }
+  catch { return []; }
+}
+function saveGaleria(a) { localStorage.setItem('galeria_albums', JSON.stringify(a)); }
+
+async function renderGaleria() {
+  const albums = getGaleria();
+  const grid = document.getElementById('galeria-grid');
+  const cnt = document.getElementById('galeria-count');
+  if (cnt) cnt.textContent = albums.length + (albums.length === 1 ? ' álbum' : ' álbuns');
+  if (!grid) return;
+  if (!albums.length) { grid.innerHTML = ''; return; }
+  const cards = await Promise.all(albums.map(async a => {
+    let coverHtml = `<div class="galb-ph">${a.icon || '🖼️'}</div>`;
+    if (photoDB) {
+      const photos = await dbGetPhotos(a.id);
+      if (photos.length) coverHtml = `<img class="galb-cover" src="${photos[0].dataUrl}" loading="lazy">`;
+    }
+    return `<div class="galb" onclick="openAlbumViewer('${a.id}','${a.name.replace(/'/g,"\\'")}','gal')">
+      ${coverHtml}
+      <div class="galb-ov">
+        <div class="galb-name">${a.icon || '🖼️'} ${a.name}</div>
+        <div class="galb-sub">${a.count || 0} foto${a.count !== 1 ? 's' : ''}</div>
+      </div>
+    </div>`;
+  }));
+  grid.innerHTML = cards.join('');
+}
+
+function openCreateAlbum() { document.getElementById('createalb-modal').classList.add('open'); }
+function closeCreateAlbum() { document.getElementById('createalb-modal').classList.remove('open'); }
+function saveNewAlbum() {
+  const name = document.getElementById('alb-name-in').value.trim();
+  const icon = document.getElementById('alb-icon').value.trim() || '🖼️';
+  if (!name) return;
+  const albums = getGaleria();
+  const id = 'gal_' + Date.now();
+  albums.push({ id, name, icon, count: 0 });
+  saveGaleria(albums);
+  document.getElementById('alb-name-in').value = '';
+  document.getElementById('alb-icon').value = '';
+  closeCreateAlbum();
+  renderGaleria();
+}
+
+// ═══════════════════════════════════════════
+// ALBUM VIEWER
+// ═══════════════════════════════════════════
+let avAlbumId = null, avType = null, avPhotos = [];
+
+async function openAlbumViewer(albumId, title, type) {
+  avAlbumId = albumId; avType = type;
+  document.getElementById('av-title').textContent = title;
+  document.getElementById('album-viewer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  await refreshAlbumGrid();
+}
+
+async function refreshAlbumGrid() {
+  if (!avAlbumId) return;
+  avPhotos = photoDB ? await dbGetPhotos(avAlbumId) : [];
+  const grid = document.getElementById('av-grid');
+  const empty = document.getElementById('av-empty');
+  if (!avPhotos.length) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    grid.innerHTML = avPhotos.map((p, i) =>
+      `<div class="photo-thumb" onclick="openPhotoViewer(${i})">
+         <img src="${p.dataUrl}" loading="lazy" alt="${p.name}">
+       </div>`
+    ).join('');
+    // update counts
+    if (avType === 'gal') {
+      const albums = getGaleria();
+      const alb = albums.find(a => a.id === avAlbumId);
+      if (alb) { alb.count = avPhotos.length; saveGaleria(albums); renderGaleria(); }
+    }
+  }
+}
+
+function closeAlbumViewer() {
+  document.getElementById('album-viewer').classList.remove('open');
+  document.body.style.overflow = '';
+  avAlbumId = null; avPhotos = [];
+  if (avType === 'viag') renderViagens();
+  if (avType === 'gal') renderGaleria();
+}
+
+async function addPhotosFromInput(input) {
+  if (!avAlbumId || !input.files.length) return;
+  for (const file of input.files) {
+    await new Promise(res => {
+      const reader = new FileReader();
+      reader.onload = async e => { await dbAddPhoto(avAlbumId, e.target.result, file.name); res(); };
+      reader.readAsDataURL(file);
+    });
+  }
+  input.value = '';
+  await refreshAlbumGrid();
+}
+
+// ═══════════════════════════════════════════
+// PHOTO VIEWER
+// ═══════════════════════════════════════════
+let pvIdx = 0;
+
+function openPhotoViewer(idx) {
+  pvIdx = idx;
+  renderPV();
+  document.getElementById('photo-viewer').classList.add('open');
+}
+
+function renderPV() {
+  const p = avPhotos[pvIdx];
+  if (!p) return;
+  document.getElementById('pv-img').src = p.dataUrl;
+  document.getElementById('pv-name').textContent = p.name;
+  document.getElementById('pv-cnt').textContent = (pvIdx + 1) + ' / ' + avPhotos.length;
+}
+
+function closePhotoViewer() { document.getElementById('photo-viewer').classList.remove('open'); }
+function pvPrev() { if (pvIdx > 0) { pvIdx--; renderPV(); } }
+function pvNext() { if (pvIdx < avPhotos.length - 1) { pvIdx++; renderPV(); } }
+
+// swipe no photo viewer
+(function() {
+  let sx = 0;
+  const pv = document.getElementById('photo-viewer');
+  pv.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  pv.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) { dx < 0 ? pvNext() : pvPrev(); }
+  });
+})();
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+initPhotoDB().then(() => {
+  renderViagens();
+  renderGaleria();
+}).catch(() => {
+  renderViagens();
+  renderGaleria();
+});
+
+// init
+renderMuralPreview();
+renderBadgesHome();
+
+// ═══════════════════════════════════════════
+// ÁLBUM → abrir stories no slide certo
+// ═══════════════════════════════════════════
+function openAlbum(idx) {
+  document.getElementById('alb' + idx).classList.add('seen');
+  // Slides de foto: alb0→2, alb1→3, ..., alb10→12
+  openStories(2 + idx);
+}
+
+// ═══════════════════════════════════════════
+// STAR MAP (canvas)
+// ═══════════════════════════════════════════
+(function () {
+  const cvs = document.getElementById('smc');
+  const wrap = cvs.parentElement;
+  const sz = wrap.offsetWidth || 340;
+  const dpr = Math.min(devicePixelRatio, 2);
+  cvs.width = sz * dpr; cvs.height = sz * dpr;
+  cvs.style.width = sz + 'px'; cvs.style.height = sz + 'px';
+  const ctx = cvs.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const W = sz, H = sz, cx = W / 2, cy = H / 2, R = W * .46;
+
+  // Sky
+  const sky = ctx.createRadialGradient(cx, cy * .8, 0, cx, cy, R);
+  sky.addColorStop(0, '#1a2e60');
+  sky.addColorStop(.55, '#0d1538');
+  sky.addColorStop(1, '#02040a');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+
+  // Clip
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+
+  // Deterministic random
+  let seed = 20221124;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+
+  // Stars
+  const stars = Array.from({ length: 320 }, () => {
+    const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * R;
+    return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, r: rnd() * 1.5 + .3, op: .25 + rnd() * .75 };
+  });
+
+  // Constellation lines
+  const c8 = stars.slice(0, 14);
+  [[0,2],[2,5],[5,8],[8,11],[0,3],[3,7],[1,4],[4,9],[4,6],[9,12],[12,13]].forEach(([a,b]) => {
+    ctx.beginPath(); ctx.moveTo(c8[a].x, c8[a].y); ctx.lineTo(c8[b].x, c8[b].y);
+    ctx.strokeStyle = 'rgba(148,185,255,.18)'; ctx.lineWidth = .7; ctx.stroke();
+  });
+
+  // Draw stars
+  stars.forEach(s => {
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(200,220,255,${s.op})`; ctx.fill();
+    if (s.r > 1.1) {
+      const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
+      g.addColorStop(0, `rgba(150,200,255,${s.op * .35})`); g.addColorStop(1, 'transparent');
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 5, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+    }
+  });
+
+  // Special star (our day)
+  const sx = cx + W * .1, sy = cy - H * .14;
+  const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 15);
+  sg.addColorStop(0, 'rgba(200,230,255,1)'); sg.addColorStop(.35, 'rgba(120,180,255,.6)'); sg.addColorStop(1, 'transparent');
+  ctx.beginPath(); ctx.arc(sx, sy, 15, 0, Math.PI * 2); ctx.fillStyle = sg; ctx.fill();
+  ctx.beginPath(); ctx.arc(sx, sy, 2.8, 0, Math.PI * 2); ctx.fillStyle = '#e8f4ff'; ctx.fill();
+
+  // 4-point star spike
+  ctx.save(); ctx.translate(sx, sy);
+  [0, 90, 180, 270].forEach(deg => {
+    ctx.save(); ctx.rotate(deg * Math.PI / 180);
+    ctx.beginPath(); ctx.moveTo(0, -12); ctx.lineTo(0, -3); ctx.strokeStyle = 'rgba(200,230,255,.6)'; ctx.lineWidth = .8; ctx.stroke();
+    ctx.restore();
+  });
+  ctx.restore();
+
+  ctx.restore();
+
+  // Border + compass
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(96,165,250,.25)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+  ctx.fillStyle = 'rgba(148,185,255,.6)'; ctx.font = `${W * .028}px sans-serif`; ctx.textAlign = 'center';
+  ctx.fillText('N', cx, cy - R + W * .06);
+  ctx.fillText('S', cx, cy + R - W * .02);
+  ctx.textAlign = 'left'; ctx.fillText('L', cx + R - W * .025, cy + W * .012);
+  ctx.textAlign = 'right'; ctx.fillText('O', cx - R + W * .02, cy + W * .012);
+})();
+
+// ═══════════════════════════════════════════
+// STORIES (Retrospectiva)
+// ═══════════════════════════════════════════
+const SLIDE_MS = 7000;
+
+function makeSlides() {
+  const c = calcDiff();
+  return [
+    // 0 — Abertura
+    {
+      css: 'radial-gradient(ellipse at 50% 35%,#0d1e50 0%,#060912 100%)',
+      html: `
+        <div style="font-size:.7rem;letter-spacing:5px;text-transform:uppercase;color:#60a5fa;margin-bottom:1rem;animation:fadeUp .7s both">Nossa história</div>
+        <div style="font-size:4rem;font-weight:300;color:#fff;line-height:1.05;animation:fadeUp .7s .12s both">Willian<br><span style="color:#f59e0b;font-style:italic">&amp;</span><br>Bruna</div>
+        <div style="margin-top:1.4rem;font-size:.82rem;color:#6b7a9e;letter-spacing:3px;animation:fadeUp .7s .25s both">24 . 11 . 2022</div>
+      `
+    },
+    // 1 — Tempo juntos
+    {
+      css: 'radial-gradient(ellipse at 30% 50%,#1e3a8a 0%,#060912 100%)',
+      html: `
+        <div style="font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:#93c5fd;margin-bottom:1.6rem;animation:fadeUp .6s both">Já se passaram</div>
+        <div style="display:flex;gap:1.2rem;justify-content:center;margin-bottom:1.6rem">
+          ${[['Anos', c.y], ['Meses', c.mo], ['Dias', c.d]].map(([l, v], i) => `
+            <div style="text-align:center;animation:fadeUp .6s ${.1 + i * .1}s both">
+              <div style="font-size:2.8rem;font-weight:700;color:#60a5fa;font-family:Arial;text-shadow:0 0 30px rgba(96,165,250,.4)">${v}</div>
+              <div style="font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:#6b7a9e">${l}</div>
+            </div>`).join('')}
+        </div>
+        <div style="font-size:1.05rem;color:#dde4f5;animation:fadeUp .6s .4s both">${c.totalDays.toLocaleString('pt-BR')} dias de amor 💙</div>
+      `
+    },
+    // 2 — Nosso começo (foto1)
+    {
+      css: 'linear-gradient(160deg,#0d0820 0%,#1a0d40 100%)',
+      photo: 'fotos/foto1.jpg',
+      html: `
+        <div style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:#a78bfa;margin-bottom:.7rem;animation:fadeUp .6s both">Novembro 2022 · 🇧🇷</div>
+        <div style="font-size:1.9rem;font-weight:300;color:#fff;margin-bottom:.7rem;animation:fadeUp .6s .12s both">Nossa primeira foto juntos ✨</div>
+        <div style="font-size:.88rem;color:#c4b5fd;line-height:1.75;animation:fadeUp .6s .25s both">Na torcida pelo Brasil — foi aqui que tudo começou e eu soube que você era especial.</div>
+      `
+    },
+    // 3 — Primeiro post (foto2)
+    {
+      css: 'linear-gradient(160deg,#0a1a08 0%,#102810 100%)',
+      photo: 'fotos/foto2.jpg',
+      html: `
+        <div style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:#4ade80;margin-bottom:.7rem;animation:fadeUp .6s both">Novembro 2022 · 📸</div>
+        <div style="font-size:1.9rem;font-weight:300;color:#fff;margin-bottom:.7rem;animation:fadeUp .6s .12s both">Primeiro post com você</div>
+        <div style="font-size:.88rem;color:#86efac;line-height:1.75;animation:fadeUp .6s .25s both">Quando eu postei essa foto, o mundo inteiro soube o que eu já sabia: que você é minha.</div>
+      `
+    },
+    // 4 — Primeira balada (foto3)
+    {
+      css: 'linear-gradient(160deg,#200a0a 0%,#380d0d 100%)',
+      photo: 'fotos/foto3.jpg',
+      html: `
+        <div style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:#f87171;margin-bottom:.7rem;animation:fadeUp .6s both">Novembro 2022 · 🎶</div>
+        <div style="font-size:1.9rem;font-weight:300;color:#fff;margin-bottom:.7rem;animation:fadeUp .6s .12s both">Nossa primeira balada</div>
+        <div style="font-size:.88rem;color:#fca5a5;line-height:1.75;animation:fadeUp .6s .25s both">Luzes, música e você do meu lado. Esse sorriso não saiu do meu rosto a noite toda.</div>
+      `
+    },
+    // 5 — Ficamos juntos (foto4)
+    {
+      css: 'linear-gradient(160deg,#1a0a08 0%,#2d1208 100%)',
+      photo: 'fotos/foto4.jpg',
+      html: `
+        <div style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:#fb923c;margin-bottom:.7rem;animation:fadeUp .6s both">Novembro 2022 · 💍</div>
+        <div style="font-size:1.9rem;font-weight:300;color:#fff;margin-bottom:.7rem;animation:fadeUp .6s .12s both">A noite que ficamos juntos</div>
+        <div style="font-size:.88rem;color:#fdba74;line-height:1.75;animation:fadeUp .6s .25s both">Pétalas de rosa, uma placa e o coração acelerado. Do jeito certo.</div>
+      `
+    },
+    // 6 — Helena (foto5)
+    {
+      css: 'linear-gradient(160deg,#080f1a 0%,#0f1f30 100%)',
+      photo: 'fotos/foto5.jpg',
+      html: `
+        <div style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:#38bdf8;margin-bottom:.7rem;animation:fadeUp .6s both">2022 · 👧</div>
+        <div style="font-size:1.9rem;font-weight:300;color:#fff;margin-bottom:.7rem;animation:fadeUp .6s .12s both">Helena me conhecendo</div>
+        <div style="font-size:.88rem;color:#7dd3fc;line-height:1.75;animation:fadeUp .6s .25s both">Quando ela me aceitou, eu soube que estava no lugar certo. As duas são minha família.</div>
+      `
+    },
+    // 7 — Primeiro Ano Novo (foto6)
+    {
+      css: 'linear-gradient(160deg,#060d20 0%,#0a1535 100%)',
+      photo: 'fotos/foto6.jpg',
+      html: `
+        <div style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:#818cf8;margin-bottom:.7rem;animation:fadeUp .6s both">01 Jan 2023 · 🥂</div>
+        <div style="font-size:1.9rem;font-weight:300;color:#fff;margin-bottom:.7rem;animation:fadeUp .6s .12s both">Primeiro Ano Novo juntos</div>
+        <div style="font-size:.88rem;color:#a5b4fc;line-height:1.75;animation:fadeUp .6s .25s both">Recebemos 2023 juntos sabendo que seria o começo de algo muito maior.</div>
+      `
+    },
+    // 8 — Primeira viagem de casal (foto7)
+    {
+      css: 'linear-gradient(160deg,#0a1a0f 0%,#0d2218 100%)',
+      photo: 'fotos/foto7.jpg',
+      html: `
+        <div style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:#34d399;margin-bottom:.7rem;animation:fadeUp .6s both">01 Out 2023 · ✈️</div>
+        <div style="font-size:1.9rem;font-weight:300;color:#fff;margin-bottom:.7rem;animation:fadeUp .6s .12s both">Primeira viagem de casal</div>
+        <div style="font-size:.88rem;color:#6ee7b7;line-height:1.75;animation:fadeUp .6s .25s both">Só nós dois, descobrindo novos lugares e criando memórias que vão durar a vida toda.</div>
+      `
+    },
+    // 9 — Aniversário Helena (foto8)
+    {
+      css: 'linear-gradient(160deg,#1a0d08 0%,#2d1a0a 100%)',
+      photo: 'fotos/foto8.jpg',
+      html: `
+        <div style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:#fbbf24;margin-bottom:.7rem;animation:fadeUp .6s both">23 Mar 2024 · 🎂</div>
+        <div style="font-size:1.9rem;font-weight:300;color:#fff;margin-bottom:.7rem;animation:fadeUp .6s .12s both">Aniversário da Helena</div>
+        <div style="font-size:.88rem;color:#fde68a;line-height:1.75;animation:fadeUp .6s .25s both">Comemoramos juntos. Naquele dia me senti família de verdade.</div>
+      `
+    },
+    // 10 — Primeiras alianças (foto9)
+    {
+      css: 'linear-gradient(160deg,#0f0f1a 0%,#1a1a2e 100%)',
+      photo: 'fotos/foto9.jpg',
+      html: `
+        <div style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:#c084fc;margin-bottom:.7rem;animation:fadeUp .6s both">20 Set 2025 · 💍</div>
+        <div style="font-size:1.9rem;font-weight:300;color:#fff;margin-bottom:.7rem;animation:fadeUp .6s .12s both">Primeiras alianças</div>
+        <div style="font-size:.88rem;color:#e9d5ff;line-height:1.75;animation:fadeUp .6s .25s both">TRUE & LOVE. Dois anéis, uma promessa. O nosso jeito de dizer "é você".</div>
+      `
+    },
+    // 11 — Primeiro natal (foto10)
+    {
+      css: 'linear-gradient(160deg,#0d1a08 0%,#162808 100%)',
+      photo: 'fotos/foto10.jpg',
+      html: `
+        <div style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:#86efac;margin-bottom:.7rem;animation:fadeUp .6s both">24 Dez 2025 · 🎄</div>
+        <div style="font-size:1.9rem;font-weight:300;color:#fff;margin-bottom:.7rem;animation:fadeUp .6s .12s both">Primeiro natal juntos</div>
+        <div style="font-size:.88rem;color:#bbf7d0;line-height:1.75;animation:fadeUp .6s .25s both">Combinados de laranja, a família reunida. O natal mais especial que já tive.</div>
+      `
+    },
+    // 12 — Primeira viagem internacional (foto11)
+    {
+      css: 'linear-gradient(160deg,#060d1f 0%,#0a1535 100%)',
+      photo: 'fotos/foto11.jpg',
+      html: `
+        <div style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:#60a5fa;margin-bottom:.7rem;animation:fadeUp .6s both">03 Jan 2026 · 🌍</div>
+        <div style="font-size:1.9rem;font-weight:300;color:#fff;margin-bottom:.7rem;animation:fadeUp .6s .12s both">Primeira viagem internacional</div>
+        <div style="font-size:.88rem;color:#93c5fd;line-height:1.75;animation:fadeUp .6s .25s both">O mundo ficou pequeno perto do que sinto por você. Mal posso esperar pelos próximos.</div>
+      `
+    },
+    // 13 — Estatísticas
+    {
+      css: 'radial-gradient(ellipse at 60% 40%,#1a3a6e 0%,#060912 100%)',
+      html: `
+        <div style="font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:#60a5fa;margin-bottom:1.4rem;animation:fadeUp .6s both">Nossas estatísticas</div>
+        <div style="display:flex;flex-direction:column;gap:.8rem;width:100%;max-width:270px;margin:0 auto">
+          ${[
+            ['#60a5fa', c.totalDays.toLocaleString('pt-BR'), 'dias juntos'],
+            ['#f59e0b', '∞', 'momentos para lembrar'],
+            ['#a78bfa', '1', 'amor da minha vida'],
+          ].map(([col, val, lbl], i) => `
+            <div style="background:rgba(13,24,48,.75);border:1px solid rgba(96,165,250,.15);border-radius:12px;padding:.9rem 1.1rem;text-align:left;animation:fadeUp .6s ${.1+i*.12}s both;display:flex;align-items:center;gap:.9rem">
+              <div style="font-size:1.7rem;font-weight:700;color:${col};font-family:Arial;min-width:70px">${val}</div>
+              <div style="font-size:.72rem;color:#6b7a9e;letter-spacing:.5px">${lbl}</div>
+            </div>`).join('')}
+        </div>
+      `
+    },
+    // 7 — Encerramento
+    {
+      css: 'radial-gradient(ellipse at 50% 50%,#12053a 0%,#060912 100%)',
+      html: `
+        <div style="font-size:4.5rem;margin-bottom:1.2rem;animation:pulse 1.4s ease-in-out infinite">💙</div>
+        <div style="font-size:.7rem;letter-spacing:5px;text-transform:uppercase;color:#a78bfa;margin-bottom:.9rem;animation:fadeUp .6s both">Para sempre</div>
+        <div style="font-size:2rem;font-weight:300;color:#fff;line-height:1.2;animation:fadeUp .6s .15s both">Ao seu lado<br>todos os dias</div>
+        <div style="margin-top:1.1rem;font-size:.88rem;color:#c4b5fd;line-height:1.7;animation:fadeUp .6s .3s both">Obrigado por fazer cada dia<br>valer a pena. ✨</div>
+        <div style="margin-top:1.5rem;font-size:1rem;color:#f59e0b;font-style:italic;animation:fadeUp .6s .45s both">— Willian</div>
+      `
+    },
+  ];
+}
+
+let cur = 0, stTimer = null, stSwipeX = 0, slides = [];
+
+function buildStories(startAt = 0) {
+  slides = makeSlides();
+  const pbEl = document.getElementById('s-pbars');
+  const slEl = document.getElementById('s-slides');
+  pbEl.innerHTML = ''; slEl.innerHTML = '';
+
+  slides.forEach((sl, i) => {
+    const bar = document.createElement('div');
+    bar.className = 's-pb';
+    bar.innerHTML = `<div class="s-pf" id="spf${i}"></div>`;
+    pbEl.appendChild(bar);
+
+    const div = document.createElement('div');
+    div.className = 's-slide' + (i === startAt ? ' act' : '');
+    div.style.background = sl.css;
+    let inner = '';
+    if (sl.photo) {
+      inner += `<div style="position:absolute;inset:0;overflow:hidden"><img src="${sl.photo}" style="width:100%;height:100%;object-fit:cover;opacity:.3" onerror="this.style.display='none'"><div style="position:absolute;inset:0;background:${sl.css};opacity:.65"></div></div>`;
+    }
+    inner += `<div class="s-body">${sl.html}</div>`;
+    div.innerHTML = inner;
+    slEl.appendChild(div);
+  });
+
+  cur = startAt;
+}
+
+function openStories(startAt = 0) {
+  buildStories(startAt);
+  document.getElementById('stories').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  runSlide();
+}
+
+function closeStories() {
+  document.getElementById('stories').classList.remove('open');
+  document.body.style.overflow = '';
+  clearTimeout(stTimer);
+}
+
+function runSlide() {
+  clearTimeout(stTimer);
+  const fill = document.getElementById('spf' + cur);
+  if (!fill) return;
+  // reset fills from this point
+  slides.forEach((_, i) => {
+    const f = document.getElementById('spf' + i);
+    if (!f) return;
+    f.style.transition = 'none';
+    f.style.width = i < cur ? '100%' : '0%';
+  });
+  // animate current
+  requestAnimationFrame(() => {
+    fill.style.transition = `width ${SLIDE_MS}ms linear`;
+    fill.style.width = '100%';
+  });
+  stTimer = setTimeout(nextSlide, SLIDE_MS);
+}
+
+function goTo(n) {
+  clearTimeout(stTimer);
+  document.querySelectorAll('.s-slide').forEach((s, i) => s.classList.toggle('act', i === n));
+  cur = n;
+  runSlide();
+}
+
+function nextSlide() {
+  if (cur < slides.length - 1) goTo(cur + 1);
+  else closeStories();
+}
+
+function prevSlide() {
+  if (cur > 0) goTo(cur - 1);
+}
+
+// Touch swipe
+const stor = document.getElementById('stories');
+stor.addEventListener('touchstart', e => { stSwipeX = e.touches[0].clientX; }, { passive: true });
+stor.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - stSwipeX;
+  if (Math.abs(dx) > 55) { dx < 0 ? nextSlide() : prevSlide(); }
+}, { passive: true });
+
+// ═══════════════════════════════════════════
+// MUSIC PLAYER
+// ═══════════════════════════════════════════
+const aud   = document.getElementById('aud');
+const micon = document.getElementById('micon');
+const mpf   = document.getElementById('mpf');
+const mloop = document.getElementById('mloop');
+let looping = true;
+mloop.style.color = '#60a5fa';
+
+function togglePlay() {
+  if (aud.paused) {
+    aud.play().catch(() => {});
+    micon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+  } else {
+    aud.pause();
+    micon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+  }
+}
+
+function restartAudio() { aud.currentTime = 0; if (aud.paused) togglePlay(); }
+
+function toggleLoop() {
+  looping = !looping; aud.loop = looping;
+  mloop.style.color = looping ? '#60a5fa' : '';
+}
+
+aud.addEventListener('timeupdate', () => {
+  if (!isNaN(aud.duration)) mpf.style.width = (aud.currentTime / aud.duration * 100) + '%';
+});
+
+document.getElementById('mprog').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  aud.currentTime = ((e.clientX - r.left) / r.width) * aud.duration;
+});
+</script>
+</body>
+</html>
